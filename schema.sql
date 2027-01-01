@@ -50,7 +50,7 @@ CREATE TABLE orders(
 CREATE TABLE transfers(
     id SERIAL PRIMARY KEY,
     user_id INT NOT NULL REFERENCES users(id),
-    order_id INT REFERENCES orders(id),
+    order_id INT REFERENCES orders(id) UNIQUE,
     type TEXT NOT NULL CHECK(type IN('DEPOSIT','REVERSAL','BUY','SELL')),
     memo TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
